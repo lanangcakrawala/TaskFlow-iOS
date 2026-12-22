@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		1805AEEF30DA9EC90074074E /* TodoItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1805AEEB30DA9D010074074E /* TodoItem.swift */; };
+		1805AEF030DA9EDF0074074E /* TaskRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1805AEEE30DA9DE00074074E /* TaskRowView.swift */; };
+		1805AEF130DA9EE80074074E /* TaskProgressCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1805AEED30DA9DA00074074E /* TaskProgressCard.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		18D62D3C30B5AB67009EEB04 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +30,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1805AEEB30DA9D010074074E /* TodoItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoItem.swift; sourceTree = "<group>"; };
+		1805AEED30DA9DA00074074E /* TaskProgressCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskProgressCard.swift; sourceTree = "<group>"; };
+		1805AEEE30DA9DE00074074E /* TaskRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRowView.swift; sourceTree = "<group>"; };
 		18D62D2E30B5AB65009EEB04 /* TestingIOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TestingIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		18D62D3B30B5AB67009EEB04 /* TestingIOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TestingIOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		18D62D4530B5AB67009EEB04 /* TestingIOSUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TestingIOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -72,9 +81,28 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		1805AEEA30DA9CD40074074E /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				1805AEEB30DA9D010074074E /* TodoItem.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		1805AEEC30DA9D840074074E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1805AEEE30DA9DE00074074E /* TaskRowView.swift */,
+				1805AEED30DA9DA00074074E /* TaskProgressCard.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		18D62D2530B5AB65009EEB04 = {
 			isa = PBXGroup;
 			children = (
+				1805AEEC30DA9D840074074E /* Views */,
+				1805AEEA30DA9CD40074074E /* Models */,
 				18D62D3030B5AB65009EEB04 /* TestingIOS */,
 				18D62D3E30B5AB67009EEB04 /* TestingIOSTests */,
 				18D62D4830B5AB67009EEB04 /* TestingIOSUITests */,
@@ -236,6 +264,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1805AEF130DA9EE80074074E /* TaskProgressCard.swift in Sources */,
+				1805AEEF30DA9EC90074074E /* TodoItem.swift in Sources */,
+				1805AEF030DA9EDF0074074E /* TaskRowView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
