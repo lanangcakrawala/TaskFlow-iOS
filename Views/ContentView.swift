@@ -1,7 +1,13 @@
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
+
+    // MARK: - SwiftData
+
+    @Environment(\.modelContext) private var modelContext
+    @Query private var tasks: [TodoItem]
 
     // MARK: - ViewModel
 
@@ -11,23 +17,40 @@ struct ContentView: View {
 
     @State private var newTaskTitle = ""
 
+    // MARK: - Computed Properties
+
+    private var completedCount: Int {
+        tasks.filter { $0.isCompleted }.count
+    }
+
+    private var totalCount: Int {
+        tasks.count
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
 
                 // Progress Dashboard
                 TaskProgressCard(
-                    completedCount: viewModel.completedCount,
-                    totalCount: viewModel.totalCount
+                    completedCount: completedCount,
+                    totalCount: totalCount
                 )
 
                 // Add Task Section
                 HStack {
-                    TextField("Enter a new task", text: $newTaskTitle)
-                        .textFieldStyle(.roundedBorder)
+                    TextField(
+                        "Enter a new task",
+                        text: $newTaskTitle
+                    )
+                    .textFieldStyle(.roundedBorder)
 
                     Button {
-                        viewModel.addTask(title: newTaskTitle)
+                        viewModel.addTask(
+                            title: newTaskTitle,
+                            context: modelContext
+                        )
+
                         newTaskTitle = ""
                     } label: {
                         Image(systemName: "plus")
@@ -43,20 +66,27 @@ struct ContentView: View {
 
                 // Task List
                 List {
-                    ForEach(viewModel.tasks) { task in
+                    ForEach(tasks) { task in
                         TaskRowView(task: task) { newValue in
                             viewModel.toggleTask(
-                                id: task.id,
+                                task: task,
                                 isCompleted: newValue
                             )
                         }
                     }
-                    .onDelete(perform: viewModel.deleteTasks)
+                    .onDelete { offsets in
+                        viewModel.deleteTasks(
+                            at: offsets,
+                            from: tasks,
+                            context: modelContext
+                        )
+                    }
                 }
 
                 // Completion Message
-                if viewModel.totalCount > 0 &&
-                    viewModel.completedCount == viewModel.totalCount {
+                if totalCount > 0 &&
+                    completedCount == totalCount {
+
                     Label(
                         "All tasks completed!",
                         systemImage: "checkmark.circle.fill"
@@ -73,5 +103,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .modelContainer(for: TodoItem.self, inMemory: true)
 }
-

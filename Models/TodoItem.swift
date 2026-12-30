@@ -1,11 +1,14 @@
 
 import Foundation
+import SwiftData
 
-struct TodoItem: Identifiable {
-
-    let id = UUID()
-
+@Model
+final class TodoItem {
     var title: String
-    var isCompleted: Bool = false
+    var isCompleted: Bool
 
+    init(title: String, isCompleted: Bool = false) {
+        self.title = title
+        self.isCompleted = isCompleted
+    }
 }
